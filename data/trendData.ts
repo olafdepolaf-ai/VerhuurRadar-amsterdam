@@ -35,3 +35,10 @@ export const trendData: TrendDataPoint[] = [
     { m: 'Jan 2026', c: 195 }, { m: 'Feb 2026', c: 229 },  { m: 'Mrt 2026', c: 1720 },
     { m: 'Apr 2026', c: 1022 },{ m: 'Mei 2026', c: 57 },
 ];
+
+// Fetch the last stored month again because its count may have been incomplete.
+const [lastMonth, lastYear] = trendData[trendData.length - 1].m.split(' ');
+export const lastStoredTrendMonth = {
+    year: Number(lastYear),
+    month: DUTCH_MONTHS.indexOf(lastMonth) + 1
+};

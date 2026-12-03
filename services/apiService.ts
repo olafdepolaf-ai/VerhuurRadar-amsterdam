@@ -155,7 +155,7 @@ export const fetchActivePermitCount = async (): Promise<number | null> => {
     } catch (error) { return null; }
 };
 
-export const fetchPermitCountForMonth = async (year: number, month: number): Promise<number> => {
+export const fetchPermitCountForMonth = async (year: number, month: number): Promise<number | null> => {
     const mm = String(month).padStart(2, '0');
     const cacheKey = `monthly_${year}_${mm}`;
     const cached = getFromCache<number>(cacheKey, 24 * 3600);
@@ -170,11 +170,13 @@ export const fetchPermitCountForMonth = async (year: number, month: number): Pro
         const countNode = findNodeByLocalName(xmlDoc, 'numberOfRecords');
         if (countNode?.textContent) {
             const count = parseInt(countNode.textContent, 10);
-            saveToCache(cacheKey, count);
-            return count;
+            if (Number.isFinite(count)) {
+                saveToCache(cacheKey, count);
+                return count;
+            }
         }
-        return 0;
-    } catch { return 0; }
+        return null;
+    } catch { return null; }
 };
 
 const PAGE_SIZE = 100;

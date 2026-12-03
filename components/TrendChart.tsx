@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { trendData, TrendDataPoint, monthLabel } from '../data/trendData';
+import { trendData, TrendDataPoint, monthLabel, lastStoredTrendMonth } from '../data/trendData';
 import { fetchPermitCountForMonth } from '../services/apiService';
 
 interface TrendChartProps {
@@ -12,23 +12,30 @@ const TrendChart: React.FC<TrendChartProps> = ({ totalActiveCount }) => {
 
   useEffect(() => {
     const today = new Date();
-    const year = today.getFullYear();
-    const month = today.getMonth() + 1;
-    const prevMonth = month === 1 ? 12 : month - 1;
-    const prevYear = month === 1 ? year - 1 : year;
+    const months: { year: number; month: number }[] = [];
+    for (const date = new Date(lastStoredTrendMonth.year, lastStoredTrendMonth.month - 1, 1);
+      date <= today;
+      date.setMonth(date.getMonth() + 1)) {
+      months.push({ year: date.getFullYear(), month: date.getMonth() + 1 });
+    }
 
-    const updateMonth = async (y: number, m: number) => {
-      const count = await fetchPermitCountForMonth(y, m);
-      const label = monthLabel(y, m);
+    let active = true;
+    Promise.all(months.map(async ({ year, month }) => ({
+      m: monthLabel(year, month),
+      c: await fetchPermitCountForMonth(year, month)
+    }))).then(updates => {
+      if (!active) return;
       setData(prev => {
-        const exists = prev.some(d => d.m === label);
-        if (exists) return prev.map(d => d.m === label ? { ...d, c: count } : d);
-        return [...prev, { m: label, c: count }];
+        const counts = new Map(updates.filter((d): d is TrendDataPoint => d.c !== null).map(d => [d.m, d.c]));
+        const existing = new Set(prev.map(d => d.m));
+        return [
+          ...prev.map(d => counts.has(d.m) ? { ...d, c: counts.get(d.m)! } : d),
+          ...updates.filter((d): d is TrendDataPoint => d.c !== null && !existing.has(d.m))
+        ];
       });
-    };
+    });
 
-    updateMonth(year, month);
-    updateMonth(prevYear, prevMonth);
+    return () => { active = false; };
   }, []);
 
   const displayData = data.slice(6);
