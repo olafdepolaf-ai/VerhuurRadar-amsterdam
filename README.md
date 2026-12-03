@@ -30,6 +30,8 @@ React · TypeScript · Vite · Tailwind CSS · Leaflet · Firebase · Vercel
 Vergunningsdata via [repository.overheid.nl](https://repository.overheid.nl/sru).
 Adreszoekfunctie via [PDOK Locatieserver](https://api.pdok.nl).
 
+De staafgrafiek gebruikt vaste maandtotalen tot en met mei 2026 uit `data/trendData.ts`. Bij het openen van de homepage haalt de app vanaf die laatste opgeslagen maand alle maandtotalen tot en met de huidige maand op via de SRU-bron. De laatste opgeslagen maand wordt opnieuw opgehaald omdat de telling nog onvolledig kan zijn. Opgehaalde maandtotalen worden 24 uur in de browser bewaard; een mislukte aanvraag verschijnt niet als nul in de grafiek.
+
 ## Inspiratie
 
 Visueel geïnspireerd op:
