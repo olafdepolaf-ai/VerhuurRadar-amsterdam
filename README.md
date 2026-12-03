@@ -15,9 +15,11 @@ Node.js 18+ vereist.
 
 ```bash
 npm install
-cp .env.example .env   # vul je Firebase config in
+# Maak .env aan met je Firebase-configuratie
 npm run dev
 ```
+
+De kaart gebruikt standaard OpenStreetMap-tegels volgens hun [gebruiksvoorwaarden voor kaarttegels](https://operations.osmfoundation.org/policies/tiles/). Wil je de CARTO Voyager-kaart gebruiken, voeg dan `VITE_CARTO_BASEMAP_API_KEY` toe aan je lokale `.env` en aan de omgevingsvariabelen van je hosting. Vraag daarvoor een [CARTO Basemaps-key](https://carto.com/basemaps/apikey/) aan. Herstart de ontwikkelserver na het aanpassen van `.env` en bouw de website opnieuw na een wijziging in de hostingomgeving.
 
 ## Tech
 
