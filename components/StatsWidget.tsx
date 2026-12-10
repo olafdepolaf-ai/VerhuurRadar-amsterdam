@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { PermitRecord } from '../types';
 import { PERMIT_YEARS } from '../constants';
+import { t } from '../language';
 
 interface StatsWidgetProps { permits: PermitRecord[]; }
 
 const StatsWidget: React.FC<StatsWidgetProps> = ({ permits }) => {
     const [isOpen, setIsOpen] = useState(false);
     const counts = PERMIT_YEARS.reduce((acc, year) => ({ ...acc, [year]: permits.filter(p => p.date.startsWith(String(year))).length }), {} as Record<number, number>);
-    const trend = counts[PERMIT_YEARS[0]] > counts[PERMIT_YEARS[1]] ? 'Stijgend' : counts[PERMIT_YEARS[0]] < counts[PERMIT_YEARS[1]] ? 'Dalend' : 'Stabiel';
+    const trend = counts[PERMIT_YEARS[0]] > counts[PERMIT_YEARS[1]] ? t('Stijgend', 'Rising') : counts[PERMIT_YEARS[0]] < counts[PERMIT_YEARS[1]] ? t('Dalend', 'Falling') : t('Stabiel', 'Stable');
 
     return (
         <div className="bg-white/85 backdrop-blur-sm rounded-xl border border-slate-200 overflow-hidden">

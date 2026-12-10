@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { language, t } from '../language';
 
 interface FaqItem {
     q: string;
@@ -7,7 +8,7 @@ interface FaqItem {
     lt?: string;
 }
 
-const FAQ_ITEMS: FaqItem[] = [
+const FAQ_ITEMS_NL: FaqItem[] = [
     {
         q: "Wat is tijdelijke vakantieverhuur?",
         a: "Bij vakantieverhuur verhuurt de bewoner de hele woning. De bewoner is zelf niet thuis.\nDit is anders dan een Bed & Breakfast, waarbij de bewoner wel thuis is.",
@@ -50,6 +51,17 @@ const FAQ_ITEMS: FaqItem[] = [
     },
 ];
 
+const FAQ_ITEMS_EN: FaqItem[] = [
+    { q: 'What is short-term holiday rental?', a: 'The resident rents out the entire home while away. This differs from a bed and breakfast, where the resident remains at home.' },
+    { q: 'Where does the data come from?', a: 'This site shows public data from the City of Amsterdam, published on Overheid.nl. It includes granted permits only.' },
+    { q: 'What are the main requirements?', a: 'The home must be your main residence. You may rent it to no more than four people at a time, for up to 30 nights per calendar year. Social housing cannot be rented out. A registration number, a permit and advance notice of each rental period are also required.\n\nRules set by your homeowners’ association (VvE) also apply. If the VvE prohibits rentals, they are not allowed.', l: FAQ_ITEMS_NL[2].l, lt: 'Read the rules on amsterdam.nl (Dutch)' },
+    { q: 'How can I report nuisance?', a: 'If holiday rentals in your neighbourhood cause a nuisance, you can report it to the City of Amsterdam.', l: FAQ_ITEMS_NL[3].l, lt: 'Report nuisance on amsterdam.nl (Dutch)' },
+    { q: 'What does a permit cost and how long is it valid?', a: 'A permit has a one-off cost of €76 in 2026. It is valid for the current year until 1 April of the following year.\n\nThere is a proposal for 2027 to extend its validity to two years rather than 15 months. The limit on the number of rental nights would remain unchanged.', l: FAQ_ITEMS_NL[4].l, lt: 'Read about the proposed rules (Dutch)' },
+    { q: 'Does a permit mean the home was rented out?', a: 'No. A permit grants permission, but does not show whether a rental actually took place. That information is not public.' },
+    { q: 'What are the fines?', a: 'Renting without a permit or failing to give advance notice can lead to a fine. For individuals, the fine is €1,500.' },
+    { q: 'New rules for the city centre and De Pijp in 2026', a: 'From 1 April 2026, a maximum of 15 nights per year applies in Haarlemmerbuurt, Jordaan, Grachtengordel-West/Zuid, De Weteringschans, Burgwallen-Nieuwe Zijde, Nieuwmarkt/Lastage and Oude Pijp. If you already rented for 15 nights between 1 January and 1 April 2026, you cannot rent the home again during the rest of 2026.', l: FAQ_ITEMS_NL[7].l, lt: 'Read the rules on amsterdam.nl (Dutch)' },
+];
+
 const FAQItem: React.FC<FaqItem> = ({ q, a, l, lt }) => {
     const [isOpen, setIsOpen] = useState(false);
     return (
@@ -67,7 +79,7 @@ const FAQItem: React.FC<FaqItem> = ({ q, a, l, lt }) => {
                     {a.split('\n').map((p, i) => <p key={i}>{p}</p>)}
                     {l && (
                         <a href={l} target="_blank" rel="noopener noreferrer" className="inline-block mt-2 text-red-600 hover:underline">
-                            {lt || "Lees meer"}
+                            {lt || t('Lees meer', 'Read more')}
                         </a>
                     )}
                 </div>
@@ -78,7 +90,7 @@ const FAQItem: React.FC<FaqItem> = ({ q, a, l, lt }) => {
 
 const FAQSection: React.FC = () => (
     <div className="w-full max-w-2xl mx-auto mt-8 bg-white rounded-xl shadow-sm border text-left">
-        {FAQ_ITEMS.map((item, i) => <FAQItem key={i} {...item} />)}
+        {(language === 'en' ? FAQ_ITEMS_EN : FAQ_ITEMS_NL).map((item, i) => <FAQItem key={i} {...item} />)}
     </div>
 );
 

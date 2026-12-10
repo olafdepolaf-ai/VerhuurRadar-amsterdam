@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { trendData, TrendDataPoint, monthLabel, lastStoredTrendMonth } from '../data/trendData';
 import { fetchPermitCountForMonth } from '../services/apiService';
+import { locale, t, formatTrendMonth } from '../language';
 
 interface TrendChartProps {
   totalActiveCount?: number | null;
@@ -45,18 +46,18 @@ const TrendChart: React.FC<TrendChartProps> = ({ totalActiveCount }) => {
     <div className="w-full max-w-2xl mx-auto mt-8 bg-white rounded-xl border border-slate-200 p-6 text-left">
       <div className="flex justify-between items-start mb-6">
         <div>
-          <h3 className="text-lg font-bold text-slate-800">Verleende vergunningen per maand</h3>
+          <h3 className="text-lg font-bold text-slate-800">{t('Verleende vergunningen per maand', 'Granted permits per month')}</h3>
         </div>
         <div className="text-right min-w-[80px]">
           {hoveredData ? (
             <>
-              <span className="text-2xl font-bold text-red-600 leading-none">{hoveredData.c.toLocaleString('nl-NL')}</span>
-              <span className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mt-1">{hoveredData.m}</span>
+              <span className="text-2xl font-bold text-red-600 leading-none">{hoveredData.c.toLocaleString(locale)}</span>
+              <span className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mt-1">{formatTrendMonth(hoveredData.m)}</span>
             </>
           ) : totalActiveCount ? (
             <>
-              <span className="text-2xl font-bold text-red-600 leading-none">{totalActiveCount.toLocaleString('nl-NL')}</span>
-              <span className="block text-xs font-semibold text-slate-500 mt-1">actief vandaag</span>
+              <span className="text-2xl font-bold text-red-600 leading-none">{totalActiveCount.toLocaleString(locale)}</span>
+              <span className="block text-xs font-semibold text-slate-500 mt-1">{t('actief vandaag', 'active today')}</span>
             </>
           ) : null}
         </div>
@@ -64,8 +65,8 @@ const TrendChart: React.FC<TrendChartProps> = ({ totalActiveCount }) => {
 
       <div className="relative h-40 w-full flex items-end gap-[2px]">
         <div className="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-[10px] text-slate-300 pointer-events-none pb-6">
-          <span>{maxCount.toLocaleString('nl-NL')}</span>
-          <span>{Math.round(maxCount / 2).toLocaleString('nl-NL')}</span>
+          <span>{maxCount.toLocaleString(locale)}</span>
+          <span>{Math.round(maxCount / 2).toLocaleString(locale)}</span>
           <span>0</span>
         </div>
 

@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { GroupedLocation, MapFilters, PermitRecord } from '../types';
 import { PERMIT_YEARS, ACTIVE_YEAR, MIN_SEARCH_RADIUS_M, MAX_SEARCH_RADIUS_M } from '../constants';
 import { BellActiveIcon, BellInactiveIcon, ChevronDownIcon, FunnelIcon } from './Icons';
+import { t } from '../language';
 
 interface ResultListProps {
     locations: GroupedLocation[];
@@ -71,7 +72,7 @@ const ResultList: React.FC<ResultListProps> = ({
     if (isLoading && locations.length === 0) return (
         <div className="h-full bg-white/80 flex flex-col items-center justify-center p-8">
             <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-red-600 mb-4"></div>
-            <div className="text-slate-500 font-medium">Resultaten laden...</div>
+            <div className="text-slate-500 font-medium">{t('Resultaten laden...', 'Loading results...')}</div>
         </div>
     );
 
@@ -91,14 +92,14 @@ const ResultList: React.FC<ResultListProps> = ({
                 className="flex-none bg-white/90 border-b border-slate-200 px-4 h-14 flex items-center justify-between"
                 onClick={onToggleMobileCollapse}
             >
-                <h2 className="font-bold text-lg whitespace-nowrap">{locations.length} adressen gevonden</h2>
+                <h2 className="font-bold text-lg whitespace-nowrap">{locations.length} {t('adressen gevonden', 'addresses found')}</h2>
                 <div className="flex items-center gap-1">
                     {filters && onFiltersChange && (
                         <div ref={filterRef} className="relative">
                             <button
                                 onClick={e => { e.stopPropagation(); setIsFilterOpen(prev => !prev); }}
                                 className={`p-2 rounded-full relative ${isFiltered ? 'text-red-600' : 'text-slate-400 hover:bg-slate-50'}`}
-                                title="Filter"
+                                title={t('Filter', 'Filter')}
                             >
                                 <FunnelIcon className="w-5 h-5" />
                                 {isFiltered && (
@@ -109,7 +110,7 @@ const ResultList: React.FC<ResultListProps> = ({
                             {isFilterOpen && (
                                 <div className="absolute right-0 top-full mt-1 w-52 bg-white border border-slate-200 rounded-xl shadow-xl z-[3000]">
                                     <div className="px-4 py-3">
-                                        <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2">Toon op kaart</p>
+                                        <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2">{t('Toon op kaart', 'Show on map')}</p>
                                         <label className="flex items-center gap-2.5 py-1.5 cursor-pointer group">
                                             <input
                                                 type="checkbox"
@@ -119,7 +120,7 @@ const ResultList: React.FC<ResultListProps> = ({
                                             />
                                             <span className="flex items-center gap-2 text-sm">
                                                 <span className="w-2.5 h-2.5 rounded-full bg-[#d75c2e] flex-shrink-0" />
-                                                Actief
+                                                {t('Actief', 'Active')}
                                             </span>
                                         </label>
                                         <label className="flex items-center gap-2.5 py-1.5 cursor-pointer group">
@@ -131,13 +132,13 @@ const ResultList: React.FC<ResultListProps> = ({
                                             />
                                             <span className="flex items-center gap-2 text-sm">
                                                 <span className="w-2.5 h-2.5 rounded-full bg-slate-400 flex-shrink-0" />
-                                                Inactief
+                                                {t('Inactief', 'Inactive')}
                                             </span>
                                         </label>
                                     </div>
                                     {filters && onFiltersChange && (
                                         <div className="px-4 py-3 border-t border-slate-100">
-                                            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2">Jaren</p>
+                                            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2">{t('Jaren', 'Years')}</p>
                                             {PERMIT_YEARS.map(year => (
                                                 <label key={year} className="flex items-center gap-2.5 py-1.5 cursor-pointer">
                                                     <input
@@ -158,9 +159,9 @@ const ResultList: React.FC<ResultListProps> = ({
                                     )}
                                     {searchRadius !== undefined && onRadiusChange && onRadiusSearch && (
                                         <div className="px-4 py-3 border-t border-slate-100">
-                                            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-3">Zoekgebied</p>
+                                            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-3">{t('Zoekgebied', 'Search area')}</p>
                                             <div className="flex items-center justify-between mb-2">
-                                                <span className="text-sm text-slate-600">Straal</span>
+                                                <span className="text-sm text-slate-600">{t('Straal', 'Radius')}</span>
                                                 <span className="text-sm font-bold text-slate-800">
                                                     {searchRadius >= 1000 ? `${searchRadius / 1000} km` : `${searchRadius} m`}
                                                 </span>

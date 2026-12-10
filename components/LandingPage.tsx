@@ -4,6 +4,8 @@ import FAQSection from './FAQSection';
 import TrendChart from './TrendChart';
 import { AmsterdamHeartIcon, VerhuurRadarIcon } from './Icons';
 import { AddressResult, PermitRecord } from '../types';
+import { locale, t } from '../language';
+import LanguageSwitch from './LanguageSwitch';
 
 const OVERHEID_SEARCH_URL = "https://zoek.officielebekendmakingen.nl/resultaten?q=(c.product-area==%22officielepublicaties%22)and(((w.publicatienaam==%22Tractatenblad%22))or((w.publicatienaam==%22Staatsblad%22))or((w.publicatienaam==%22Staatscourant%22))or((w.publicatienaam==%22Gemeenteblad%22))or((w.publicatienaam==%22Provinciaal%20blad%22))or((w.publicatienaam==%22Waterschapsblad%22))or((w.publicatienaam==%22Blad%20gemeenschappelijke%20regeling%22)))and(cql.textAndIndexes=%22vakantieverhuur%22%20and%20cql.textAndIndexes=%22amsterdam%22)%20AND%20dt.creator==%22Amsterdam%22&zv=vakantieverhuur+amsterdam&pg=10&col=AlleBekendmakingen&svel=Publicatiedatum&svol=Aflopend&sf=po%7cAmsterdam";
 
@@ -23,11 +25,12 @@ const LandingPage: React.FC<LandingPageProps> = ({
     onRecentPermitClick,
 }) => {
     const formatDate = (d: string) =>
-        new Date(d).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+        new Date(d).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
 
     return (
         <div className="flex-1 overflow-y-auto">
             <div className="min-h-full flex flex-col items-center p-6">
+                <div className="w-full max-w-2xl flex justify-end"><LanguageSwitch /></div>
                 <div className="w-full max-w-2xl text-center flex-grow pt-10 mx-auto">
                     <div className="mb-6 flex items-center justify-center gap-3">
                         <VerhuurRadarIcon className="w-10 h-10 sm:w-16 sm:h-16" />
@@ -37,7 +40,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
                         </h1>
                     </div>
                     <h2 className="text-lg text-slate-600 mb-8 font-normal">
-                        Wie in jouw buurt mag tijdelijk verhuren aan toeristen
+                        {t('Wie in jouw buurt mag tijdelijk verhuren aan toeristen', 'Explore holiday rental permits near you')}
                     </h2>
                     <AddressSearch
                         onAddressSelect={onAddressSelect}
@@ -46,13 +49,13 @@ const LandingPage: React.FC<LandingPageProps> = ({
                     <div className="w-full max-w-2xl mx-auto space-y-2 mt-10">
                         {recentPermits.length > 0 && (
                             <div className="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-widest text-left">
-                                <span>Laatst verleend</span>
+                                <span>{t('Laatst verleend', 'Recently granted')}</span>
                                 <a
                                     href={OVERHEID_SEARCH_URL}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     onClick={e => e.stopPropagation()}
-                                    title="Bekijk alle vergunningen op Officiële Bekendmakingen"
+                                    title={t('Bekijk alle vergunningen op Officiële Bekendmakingen', 'View all permits on the official Dutch publication site')}
                                     className="text-slate-300 hover:text-slate-500 transition-colors"
                                 >
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-3.5 h-3.5">
@@ -83,7 +86,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
                             rel="noopener noreferrer"
                             className="hover:text-slate-800 transition-colors"
                         >
-                            Vergunningsdata: Overheid.nl
+                            {t('Vergunningsdata: Overheid.nl', 'Permit data: Overheid.nl')}
                         </a>
                         <span className="flex items-center gap-1.5 mt-2 whitespace-nowrap text-xs">
                             Made with <AmsterdamHeartIcon className="w-3.5 h-3.5" /> in Amsterdam by{' '}
@@ -100,8 +103,6 @@ const LandingPage: React.FC<LandingPageProps> = ({
                             <a href="https://github.com/olafdepolaf-ai/VerhuurRadar-amsterdam" target="_blank" rel="noopener noreferrer" className="hover:text-slate-800 transition-colors">GitHub</a>
                             <span className="text-slate-300">·</span>
                             <a href="https://www.linkedin.com/in/olaflemmers/" target="_blank" rel="noopener noreferrer" className="hover:text-slate-800 transition-colors">LinkedIn</a>
-                            <span className="text-slate-300">·</span>
-                            <a href="https://buymeacoffee.com/olafdepolaf" target="_blank" rel="noopener noreferrer" className="hover:text-slate-800 transition-colors">Buy Me a Coffee</a>
                         </div>
                     </div>
                 </footer>

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as L from 'leaflet';
 import { GroupedLocation, PermitStatus, LatLngCoordinate } from '../types';
+import { language, t } from '../language';
 
 interface MapProps {
     center: LatLngCoordinate;
@@ -133,7 +134,7 @@ const MapComponent: React.FC<MapProps> = ({ center, radiusM, locations, onMarker
                 weight: 1,
             }).addTo(map);
 
-            marker.bindPopup(`<b>${loc.address}</b><br>${loc.status === PermitStatus.ACTIVE ? 'Actief' : 'Inactief'}`);
+            marker.bindPopup(`<b>${loc.address}</b><br>${loc.status === PermitStatus.ACTIVE ? t('Actief', 'Active') : t('Inactief', 'Inactive')}`);
 
             marker.on('click', () => onMarkerClick(loc.address));
 
@@ -147,7 +148,7 @@ const MapComponent: React.FC<MapProps> = ({ center, radiusM, locations, onMarker
             markersRef.current[loc.address] = marker;
         });
 
-    }, [locations, onMarkerClick]);
+    }, [locations, onMarkerClick, language]);
 
     // 5. Update Selected Marker Style
     useEffect(() => {

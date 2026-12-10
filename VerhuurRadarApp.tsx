@@ -18,8 +18,16 @@ import { loginWithGoogle, logout, deleteCurrentUserAccount } from './services/au
 import { fetchAlerts, addAlert, removeAlert, toggleAlertEmail } from './services/alertService';
 import { ALERTS_ENABLED } from './features';
 import { PERMIT_YEARS, SEARCH_RADIUS_M, ACTIVE_YEAR, MAP_MOVE_THRESHOLD_DEG, MIN_SEARCH_RADIUS_M, MAX_SEARCH_RADIUS_M } from './constants';
+import { t } from './language';
+import LanguageSwitch from './components/LanguageSwitch';
 
 function VerhuurRadarApp() {
+  const [, rerenderForLanguage] = useState(0);
+  useEffect(() => {
+    const update = () => rerenderForLanguage(value => value + 1);
+    window.addEventListener('verhuurbuur-language-change', update);
+    return () => window.removeEventListener('verhuurbuur-language-change', update);
+  }, []);
   const { currentUser } = useAuth();
   const [hasSearched, setHasSearched] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -82,7 +90,7 @@ function VerhuurRadarApp() {
   const fetchPermits = async (rd: RDCoordinate, radius: number) => {
     setFoundPermits([]);
     setLoading(true);
-    setLoadingStatus("laden...");
+    setLoadingStatus(t('laden...', 'loading...'));
     const results = await Promise.all(
       PERMIT_YEARS.map(y => fetchPermitsForYear(rd, radius, y))
     );
@@ -131,11 +139,11 @@ function VerhuurRadarApp() {
     navigator.geolocation.getCurrentPosition((pos) => {
       const { latitude, longitude } = pos.coords;
       const rd = wgs84ToRd(latitude, longitude);
-      searchByRD(rd, { lat: latitude, lng: longitude }, "Mijn Locatie");
+      searchByRD(rd, { lat: latitude, lng: longitude }, t('Mijn Locatie', 'My location'));
     }, (err) => {
       console.error(err);
       setLoading(false);
-      alert("Locatie ophalen mislukt.");
+      alert(t('Locatie ophalen mislukt.', 'Could not get your location.'));
     });
   };
 
@@ -153,7 +161,7 @@ function VerhuurRadarApp() {
   const handleSearchHere = () => {
     if (mapCenter) {
       const rd = wgs84ToRd(mapCenter.lat, mapCenter.lng);
-      searchByRD(rd, mapCenter, "Geselecteerde locatie");
+      searchByRD(rd, mapCenter, t('Geselecteerde locatie', 'Selected location'));
     }
   };
 
@@ -256,6 +264,7 @@ function VerhuurRadarApp() {
                 onUseLocation={handleUseLocation}
               />
             </div>
+            <LanguageSwitch />
             {ALERTS_ENABLED && (
               <HeaderProfile
                 onLogin={() => setModal({ alertOpen: true })}
@@ -292,7 +301,7 @@ function VerhuurRadarApp() {
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-red-600">
                         <path fillRule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clipRule="evenodd" />
                       </svg>
-                      Zoek in dit gebied
+                      {t('Zoek in dit gebied', 'Search this area')}
                     </button>
                   </div>
                 )}
