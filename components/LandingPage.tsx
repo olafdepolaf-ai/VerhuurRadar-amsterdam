@@ -39,7 +39,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
                         </h1>
                     </div>
                     <h2 className="text-lg text-slate-600 mb-8 font-normal">
-                        {t('Wie in jouw buurt mag tijdelijk verhuren aan toeristen', 'Explore holiday rental permits near you')}
+                        {t('Wie in jouw buurt in Amsterdam tijdelijk aan toeristen mag verhuren', 'Explore holiday rental permits near you in Amsterdam')}
                     </h2>
                     <AddressSearch
                         onAddressSelect={onAddressSelect}
