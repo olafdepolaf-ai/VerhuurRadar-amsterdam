@@ -30,7 +30,6 @@ const LandingPage: React.FC<LandingPageProps> = ({
     return (
         <div className="flex-1 overflow-y-auto">
             <div className="min-h-full flex flex-col items-center p-6">
-                <div className="w-full max-w-2xl flex justify-end"><LanguageSwitch /></div>
                 <div className="w-full max-w-2xl text-center flex-grow pt-10 mx-auto">
                     <div className="mb-6 flex items-center justify-center gap-3">
                         <VerhuurRadarIcon className="w-10 h-10 sm:w-16 sm:h-16" />
@@ -79,6 +78,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
                     <FAQSection />
                 </div>
                 <footer className="w-full mt-16 pb-10 pt-8 border-t border-slate-200">
+                    <div className="mb-4 flex justify-center"><LanguageSwitch /></div>
                     <div className="flex flex-col items-center gap-1 text-sm text-slate-500">
                         <a
                             href="https://repository.overheid.nl/sru"

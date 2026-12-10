@@ -6,10 +6,10 @@ const LanguageSwitch: React.FC = () => (
         aria-label="Language / Taal"
         value={language}
         onChange={event => changeLanguage(event.target.value as 'nl' | 'en')}
-        className="rounded border border-slate-300 bg-white px-2 py-1 text-sm text-slate-800"
+        className="language-select"
     >
-        <option value="nl">NL</option>
-        <option value="en">EN</option>
+        <option value="nl">🇳🇱 Nederlands</option>
+        <option value="en">🇬🇧 English</option>
     </select>
 );
 
