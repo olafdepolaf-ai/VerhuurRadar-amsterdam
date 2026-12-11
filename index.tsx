@@ -3,11 +3,13 @@ import { language, t } from './language';
 
 function updatePageLanguage() {
   document.documentElement.lang = language;
-  document.title = t('VerhuurBuur – Vakantieverhuurvergunningen in Amsterdam', 'VerhuurBuur – Holiday rental permits in Amsterdam');
-  document.querySelector('meta[name="description"]')?.setAttribute('content', t(
-    'Bekijk openbare registraties van verleende vakantieverhuurvergunningen in Amsterdam.',
-    'Explore public holiday rental permit records near an address in Amsterdam.'
-  ));
+  const isStatistics = window.location.pathname === '/statistieken';
+  document.title = isStatistics
+    ? t('Statistieken per wijk – VerhuurBuur', 'Neighbourhood statistics – VerhuurBuur')
+    : t('VerhuurBuur – Vakantieverhuurvergunningen in Amsterdam', 'VerhuurBuur – Holiday rental permits in Amsterdam');
+  document.querySelector('meta[name="description"]')?.setAttribute('content', isStatistics
+    ? t('Bekijk verleende vakantieverhuurvergunningen per Amsterdamse wijk en jaar.', 'Explore granted holiday rental permits by Amsterdam neighbourhood and year.')
+    : t('Bekijk openbare registraties van verleende vakantieverhuurvergunningen in Amsterdam.', 'Explore public holiday rental permit records near an address in Amsterdam.'));
   const title = document.title;
   const description = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
   document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);

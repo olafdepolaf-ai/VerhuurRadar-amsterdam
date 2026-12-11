@@ -19,6 +19,7 @@ I kept hearing about holiday rentals in my neighbourhood and wondered where the 
 - Open the official Dutch publication for each permit.
 - Move the map and search the new area.
 - See monthly permit counts and background information about the data.
+- Explore yearly permit-publication counts by Amsterdam neighbourhood and smaller area, with year-on-year changes and a per-1,000-homes view.
 
 ### Run locally
 
@@ -38,6 +39,8 @@ React · TypeScript · Vite · Tailwind CSS · Leaflet · Vercel. Firebase is pr
 An address is resolved with PDOK, converted to Dutch RD coordinates, then used to query official permit publications through the Vercel SRU proxy. Results are grouped by address and shown on a Leaflet map. The browser caches query results to reduce repeat requests.
 
 Permit data comes from [repository.overheid.nl](https://repository.overheid.nl/sru); address search uses [PDOK Locatieserver](https://api.pdok.nl). The monthly chart stores historical counts through May 2026 in `data/trendData.ts` and retrieves later months from the SRU source. Retrieved counts are cached in the browser for 24 hours. An unsuccessful request is not shown as a zero count. The current-year total counts matching publication records; it is not a count of valid permits or rented homes. The year filters and marker colours also describe record years, not live permit status.
+
+The statistics page uses a checked snapshot in `data/permitStatistics.json`. `scripts/build_statistics.py` assigns SRU publication coordinates to the [City of Amsterdam's current area boundaries](https://api.data.amsterdam.nl/v1/docs/datasets/gebieden.html). The per-1,000-homes view uses [BBGA housing-stock figures](https://onderzoek.amsterdam.nl/dataset/basisbestand-gebieden-amsterdam-bbga). Records without a usable location are excluded from area totals and counted in the page note. See [the statistics plan](./docs/statistics-plan.md) for the definition, refresh command and remaining work.
 
 Run `npm run check` to type-check and build the app. A GitHub Actions workflow runs the same check for new commits.
 
@@ -61,6 +64,7 @@ Ik hoorde in mijn buurt steeds vaker over vakantieverhuur en vroeg me af waar de
 - Zie vergunningsregistraties uit het huidige en de vijf voorgaande jaren op een interactieve kaart; kleuren geven registratiejaren aan, geen bevestigde geldigheid
 - Klik door naar de officiële vergunningspagina per adres
 - Verplaats de kaart en zoek in een nieuw gebied met één klik
+- Bekijk vergunningspublicaties per wijk, buurt en jaar, met jaarverschillen en een weergave per 1.000 woningen
 
 ### Lokaal draaien
 
@@ -83,6 +87,8 @@ Vergunningsdata via [repository.overheid.nl](https://repository.overheid.nl/sru)
 Adreszoekfunctie via [PDOK Locatieserver](https://api.pdok.nl). Het adres wordt omgezet naar RD-coördinaten; de app bevraagt officiële publicaties via de Vercel SRU-proxy, groepeert registraties per adres en toont ze op een Leaflet-kaart.
 
 De staafgrafiek gebruikt vaste maandtotalen tot en met mei 2026 uit `data/trendData.ts`. Bij het openen van de homepage haalt de app vanaf die laatste opgeslagen maand alle maandtotalen tot en met de huidige maand op via de SRU-bron. De laatste opgeslagen maand wordt opnieuw opgehaald omdat de telling nog onvolledig kan zijn. Opgehaalde maandtotalen worden 24 uur in de browser bewaard; een mislukte aanvraag verschijnt niet als nul in de grafiek. Het jaartotaal telt overeenkomende publicatieregistraties, geen aantoonbaar geldige vergunningen of daadwerkelijk verhuurde woningen. Ook kleuren en filters zeggen alleen iets over het registratiejaar.
+
+De statistiekenpagina gebruikt een gecontroleerde momentopname in `data/permitStatistics.json`. `scripts/build_statistics.py` koppelt coördinaten uit de publicaties aan de [huidige Amsterdamse gebiedsgrenzen](https://api.data.amsterdam.nl/v1/docs/datasets/gebieden.html). De maat per 1.000 woningen gebruikt de [woningvoorraad uit BBGA](https://onderzoek.amsterdam.nl/dataset/basisbestand-gebieden-amsterdam-bbga). Publicaties zonder bruikbare locatie vallen buiten de wijkcijfers en worden op de pagina apart geteld. Definities, verversen en vervolgstappen staan in [het statistiekenplan](./docs/statistics-plan.md).
 
 Controleer de code met `npm run check`; dezelfde typecheck en build draaien bij nieuwe commits via GitHub Actions.
 

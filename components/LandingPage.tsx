@@ -4,7 +4,7 @@ import FAQSection from './FAQSection';
 import TrendChart from './TrendChart';
 import { AmsterdamHeartIcon, VerhuurRadarIcon } from './Icons';
 import { AddressResult, PermitRecord } from '../types';
-import { locale, t } from '../language';
+import { language, locale, t } from '../language';
 import LanguageSwitch from './LanguageSwitch';
 
 const OVERHEID_SEARCH_URL = "https://zoek.officielebekendmakingen.nl/resultaten?q=(c.product-area==%22officielepublicaties%22)and(((w.publicatienaam==%22Tractatenblad%22))or((w.publicatienaam==%22Staatsblad%22))or((w.publicatienaam==%22Staatscourant%22))or((w.publicatienaam==%22Gemeenteblad%22))or((w.publicatienaam==%22Provinciaal%20blad%22))or((w.publicatienaam==%22Waterschapsblad%22))or((w.publicatienaam==%22Blad%20gemeenschappelijke%20regeling%22)))and(cql.textAndIndexes=%22vakantieverhuur%22%20and%20cql.textAndIndexes=%22amsterdam%22)%20AND%20dt.creator==%22Amsterdam%22&zv=vakantieverhuur+amsterdam&pg=10&col=AlleBekendmakingen&svel=Publicatiedatum&svol=Aflopend&sf=po%7cAmsterdam";
@@ -76,6 +76,9 @@ const LandingPage: React.FC<LandingPageProps> = ({
                         ))}
                     </div>
                     <TrendChart currentYearRecordCount={currentYearRecordCount} />
+                    <a href={`/statistieken?lang=${language}`} className="mt-4 inline-block text-sm font-semibold text-slate-700 underline underline-offset-4 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-red-600">
+                        {t('Bekijk cijfers per wijk', 'Explore figures by neighbourhood')} →
+                    </a>
                     <FAQSection />
                 </div>
                 <footer className="w-full mt-16 pb-10 pt-8 border-t border-slate-200">
