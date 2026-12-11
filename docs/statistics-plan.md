@@ -1,6 +1,6 @@
 # Statistics page: plan and progress
 
-This document tracks the small steps for the bilingual `/statistieken` page. The work is local until reviewed; do not push or deploy it yet.
+This document tracks the small steps for the bilingual `/statistieken` page. Olaf requested a push on 11 December 2026; the remaining review checks are listed below.
 
 ## Done locally
 
@@ -10,6 +10,7 @@ This document tracks the small steps for the bilingual `/statistieken` page. The
 - [x] Show an Amsterdam-wide total and change between those same complete years.
 - [x] Add a counts / per-1,000-homes switch. Housing stock comes from BBGA `WVOORRBAG` for 1 January of the same year.
 - [x] Generate a checked snapshot from Overheid.nl SRU records, Amsterdam area boundaries and BBGA. Record source totals and unmatched locations.
+- [x] Refine the desktop and mobile layout: make the city total and year status easier to scan, start the table with 2026, keep the selected year visible on mobile, and separate the methodology notes.
 
 ## Next, in priority order
 
@@ -33,8 +34,8 @@ Area-specific monthly charts (idea 9) are not planned.
 ## Review before release
 
 - [x] Check Dutch and English in the local browser: language switch, yearly sort, expansion, rate view, and return link.
-- [ ] Check the narrow mobile layout on a phone-sized viewport before publishing.
+- [x] Check the narrow mobile layout on a 390px viewport, including the first table columns, year selection, rate view, and wijk expansion.
 - [ ] Compare a sample of area assignments with the original official notices and check yearly coverage.
 - [x] Run `npm run check` and reconcile every area-year sum with the source coverage counts (11 December 2026 snapshot).
 - [ ] Review the wording, layout and numbers with Olaf.
-- [ ] Keep commits local during review. Push and deploy only when Olaf asks.
+- [x] Push only when Olaf asks.
