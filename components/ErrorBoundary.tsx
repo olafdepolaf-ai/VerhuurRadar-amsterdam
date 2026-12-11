@@ -39,14 +39,7 @@ class ErrorBoundary extends Component<Props, State> {
                             {t('Er is een fout opgetreden in de applicatie', 'An error occurred in the app')}
                         </div>
                         <div className="p-6">
-                            <p className="text-slate-700 mb-4 font-medium">{t('De applicatie is vastgelopen. Hieronder staan de technische details:', 'The app stopped working. Technical details:')}</p>
-
-                            {this.state.error && (
-                                <div className="bg-slate-900 text-green-400 p-4 rounded-lg overflow-x-auto text-sm font-mono mb-4">
-                                    <p className="font-bold text-red-400 mb-2">{this.state.error.toString()}</p>
-                                    <pre>{this.state.errorInfo?.componentStack}</pre>
-                                </div>
-                            )}
+                            <p className="text-slate-700 mb-4 font-medium">{t('De app kon niet worden geladen. Probeer het opnieuw.', 'The app could not load. Please try again.')}</p>
 
                             <button
                                 onClick={() => window.location.reload()}

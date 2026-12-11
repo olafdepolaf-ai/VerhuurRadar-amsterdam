@@ -1,5 +1,5 @@
 {
-  "name": "VerhuurRadar - V 0.2",
-  "description": "check of er vakantieverhuur vergunningen actief zijn in jouw buurt in Amsterdam.",
+  "name": "VerhuurBuur Amsterdam",
+  "description": "Explore public holiday rental permit records near you in Amsterdam.",
   "requestFramePermissions": []
 }

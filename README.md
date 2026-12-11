@@ -11,7 +11,7 @@ VerhuurBuur means roughly “Rental Neighbour”: *verhuur* is Dutch for rental 
 ### What it does
 
 - Search by address, postcode or current location.
-- Explore active and historical permits from 2021 onwards on a map.
+- Explore permit records from the current and previous five years on a map. Marker colours indicate record year, not confirmed permit validity.
 - Open the official Dutch publication for each permit.
 - Move the map and search the new area.
 - See monthly permit counts and background information about the data.
@@ -25,13 +25,17 @@ npm install
 npm run dev
 ```
 
-Add your Firebase configuration to a local `.env` if you use Firebase features. The map uses OpenStreetMap tiles by default, subject to the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/). To use the CARTO Voyager basemap, add `VITE_CARTO_BASEMAP_API_KEY` to your local `.env` and hosting environment, then restart the development server or rebuild the deployed app.
+The public permit explorer does not need Firebase credentials. The optional alert feature is currently disabled; add Firebase configuration to a local `.env` only when developing it. The map uses OpenStreetMap tiles by default, subject to the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/). To use the CARTO Voyager basemap, add `VITE_CARTO_BASEMAP_API_KEY` to your local `.env` and hosting environment, then restart the development server or rebuild the deployed app.
 
 ### Technology and data
 
-React · TypeScript · Vite · Tailwind CSS · Leaflet · Firebase · Vercel.
+React · TypeScript · Vite · Tailwind CSS · Leaflet · Vercel. Firebase is present for the disabled alert feature.
 
-Permit data comes from [repository.overheid.nl](https://repository.overheid.nl/sru); address search uses [PDOK Locatieserver](https://api.pdok.nl). The monthly chart stores historical counts through May 2026 in `data/trendData.ts` and retrieves later months from the SRU source. Retrieved counts are cached in the browser for 24 hours. An unsuccessful request is not shown as a zero count.
+An address is resolved with PDOK, converted to Dutch RD coordinates, then used to query official permit publications through the Vercel SRU proxy. Results are grouped by address and shown on a Leaflet map. The browser caches query results to reduce repeat requests.
+
+Permit data comes from [repository.overheid.nl](https://repository.overheid.nl/sru); address search uses [PDOK Locatieserver](https://api.pdok.nl). The monthly chart stores historical counts through May 2026 in `data/trendData.ts` and retrieves later months from the SRU source. Retrieved counts are cached in the browser for 24 hours. An unsuccessful request is not shown as a zero count. The current-year total counts matching publication records; it is not a count of valid permits or rented homes. The year filters and marker colours also describe record years, not live permit status.
+
+Run `npm run check` to type-check and build the app. A GitHub Actions workflow runs the same check for new commits.
 
 The visual design was inspired by [NYC Transit Time Cartogram](https://castrio.me/nyc/) by Anthony Castrio and [NYCtransittime.com](https://nyctransittime.com).
 
@@ -46,7 +50,7 @@ VerhuurBuur is een experiment om openbare overheidsdata bruikbaar te maken voor 
 ### Wat het doet
 
 - Zoek op adres of gebruik je GPS-locatie
-- Zie actieve en historische vergunningen (2021–heden) op een interactieve kaart
+- Zie vergunningsregistraties uit het huidige en de vijf voorgaande jaren op een interactieve kaart; kleuren geven registratiejaren aan, geen bevestigde geldigheid
 - Klik door naar de officiële vergunningspagina per adres
 - Verplaats de kaart en zoek in een nieuw gebied met één klik
 
@@ -56,7 +60,6 @@ Node.js 18+ vereist.
 
 ```bash
 npm install
-# Maak .env aan met je Firebase-configuratie
 npm run dev
 ```
 
@@ -64,14 +67,16 @@ De kaart gebruikt standaard OpenStreetMap-tegels volgens hun [gebruiksvoorwaarde
 
 ### Tech
 
-React · TypeScript · Vite · Tailwind CSS · Leaflet · Firebase · Vercel
+React · TypeScript · Vite · Tailwind CSS · Leaflet · Vercel. Firebase is aanwezig voor de uitgeschakelde alertfunctie; voor de publieke kaart is geen Firebase-configuratie nodig.
 
 ### Data
 
 Vergunningsdata via [repository.overheid.nl](https://repository.overheid.nl/sru).
-Adreszoekfunctie via [PDOK Locatieserver](https://api.pdok.nl).
+Adreszoekfunctie via [PDOK Locatieserver](https://api.pdok.nl). Het adres wordt omgezet naar RD-coördinaten; de app bevraagt officiële publicaties via de Vercel SRU-proxy, groepeert registraties per adres en toont ze op een Leaflet-kaart.
 
-De staafgrafiek gebruikt vaste maandtotalen tot en met mei 2026 uit `data/trendData.ts`. Bij het openen van de homepage haalt de app vanaf die laatste opgeslagen maand alle maandtotalen tot en met de huidige maand op via de SRU-bron. De laatste opgeslagen maand wordt opnieuw opgehaald omdat de telling nog onvolledig kan zijn. Opgehaalde maandtotalen worden 24 uur in de browser bewaard; een mislukte aanvraag verschijnt niet als nul in de grafiek.
+De staafgrafiek gebruikt vaste maandtotalen tot en met mei 2026 uit `data/trendData.ts`. Bij het openen van de homepage haalt de app vanaf die laatste opgeslagen maand alle maandtotalen tot en met de huidige maand op via de SRU-bron. De laatste opgeslagen maand wordt opnieuw opgehaald omdat de telling nog onvolledig kan zijn. Opgehaalde maandtotalen worden 24 uur in de browser bewaard; een mislukte aanvraag verschijnt niet als nul in de grafiek. Het jaartotaal telt overeenkomende publicatieregistraties, geen aantoonbaar geldige vergunningen of daadwerkelijk verhuurde woningen. Ook kleuren en filters zeggen alleen iets over het registratiejaar.
+
+Controleer de code met `npm run check`; dezelfde typecheck en build draaien bij nieuwe commits via GitHub Actions.
 
 ### Inspiratie
 

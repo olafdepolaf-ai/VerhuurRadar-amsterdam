@@ -5,9 +5,16 @@ function updatePageLanguage() {
   document.documentElement.lang = language;
   document.title = t('VerhuurBuur – Vakantieverhuurvergunningen in Amsterdam', 'VerhuurBuur – Holiday rental permits in Amsterdam');
   document.querySelector('meta[name="description"]')?.setAttribute('content', t(
-    'Bekijk wie in jouw buurt een vergunning heeft voor tijdelijke vakantieverhuur in Amsterdam.',
-    'Explore holiday rental permits near an address in Amsterdam.'
+    'Bekijk openbare registraties van verleende vakantieverhuurvergunningen in Amsterdam.',
+    'Explore public holiday rental permit records near an address in Amsterdam.'
   ));
+  const title = document.title;
+  const description = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
+  document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
+  document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
+  document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title);
+  document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', description);
+  document.querySelector('meta[property="og:locale"]')?.setAttribute('content', language === 'en' ? 'en_GB' : 'nl_NL');
 }
 updatePageLanguage();
 window.addEventListener('verhuurbuur-language-change', updatePageLanguage);

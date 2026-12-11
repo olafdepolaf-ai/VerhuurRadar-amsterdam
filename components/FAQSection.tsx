@@ -31,9 +31,9 @@ const FAQ_ITEMS_NL: FaqItem[] = [
     },
     {
         q: "Wat kost een vergunning en hoe lang is die geldig?",
-        a: "Een vergunning kost eenmalig € 76,- (in 2026). De vergunning is geldig voor het lopende jaar tot 1 april van het volgende jaar.\n\nEr is een plan voor 2027 om de geldigheidsduur te verlengen naar 2 jaar in plaats van 15 maanden. Dit bespaart verhuurders kosten en administratie. De regels voor het maximumaantal nachten blijven gelijk.",
-        l: "https://www.amsterdam.nl/nieuws/nieuwsoverzicht/nieuwe-woonregels/",
-        lt: "Lees meer over de nieuwe woonregels",
+        a: "Een vergunning kost eenmalig € 76,- (in 2026). De vergunning is geldig voor het lopende jaar tot 1 april van het volgende jaar.",
+        l: "https://www.amsterdam.nl/vergunning-vakantieverhuur-voorwaarden-en-aanvragen",
+        lt: "Lees de actuele vergunningsregels",
     },
     {
         q: "Betekent een vergunning ook verhuur?",
@@ -54,11 +54,11 @@ const FAQ_ITEMS_NL: FaqItem[] = [
 const FAQ_ITEMS_EN: FaqItem[] = [
     { q: 'What is short-term holiday rental?', a: 'The resident rents out the entire home while away. This differs from a bed and breakfast, where the resident remains at home.' },
     { q: 'Where does the data come from?', a: 'This site shows public data from the City of Amsterdam, published on Overheid.nl. It includes granted permits only.' },
-    { q: 'What are the main requirements?', a: 'The home must be your main residence. You may rent it to no more than four people at a time, for up to 30 nights per calendar year. Social housing cannot be rented out. A registration number, a permit and advance notice of each rental period are also required.\n\nRules set by your homeowners’ association (VvE) also apply. If the VvE prohibits rentals, they are not allowed.', l: FAQ_ITEMS_NL[2].l, lt: 'Read the rules on amsterdam.nl (Dutch)' },
+    { q: 'What are the main requirements?', a: 'The home must be your main residence. You may rent it to no more than four people at a time, for up to 30 nights per calendar year. Social housing cannot be rented out. A registration number, a permit and advance notice of each rental period are also required.\n\nRules set by your homeowners’ association (VvE) also apply. If the VvE prohibits rentals, they are not allowed.', l: 'https://www.amsterdam.nl/english/en/apply-holiday-rental-permit', lt: 'Read the rules on amsterdam.nl' },
     { q: 'How can I report nuisance?', a: 'If holiday rentals in your neighbourhood cause a nuisance, you can report it to the City of Amsterdam.', l: FAQ_ITEMS_NL[3].l, lt: 'Report nuisance on amsterdam.nl (Dutch)' },
-    { q: 'What does a permit cost and how long is it valid?', a: 'A permit has a one-off cost of €76 in 2026. It is valid for the current year until 1 April of the following year.\n\nThere is a proposal for 2027 to extend its validity to two years rather than 15 months. The limit on the number of rental nights would remain unchanged.', l: FAQ_ITEMS_NL[4].l, lt: 'Read about the proposed rules (Dutch)' },
+    { q: 'What does a permit cost and how long is it valid?', a: 'A permit has a one-off cost of €76 in 2026. It is valid for the current year until 1 April of the following year.', l: 'https://www.amsterdam.nl/english/en/apply-holiday-rental-permit', lt: 'Read the current permit rules' },
     { q: 'Does a permit mean the home was rented out?', a: 'No. A permit grants permission, but does not show whether a rental actually took place. That information is not public.' },
-    { q: 'What are the fines?', a: 'Renting without a permit or failing to give advance notice can lead to a fine. For individuals, the fine is €1,500.' },
+    { q: 'What are the fines?', a: 'Renting without a permit or failing to give advance notice can lead to a fine. For individuals, the fine is €1,500.', l: 'https://www.amsterdam.nl/english/en/fines-breaking-housing-rules', lt: 'See the fines on amsterdam.nl' },
     { q: 'New rules for the city centre and De Pijp in 2026', a: 'From 1 April 2026, a maximum of 15 nights per year applies in Haarlemmerbuurt, Jordaan, Grachtengordel-West/Zuid, De Weteringschans, Burgwallen-Nieuwe Zijde, Nieuwmarkt/Lastage and Oude Pijp. If you already rented for 15 nights between 1 January and 1 April 2026, you cannot rent the home again during the rest of 2026.', l: FAQ_ITEMS_NL[7].l, lt: 'Read the rules on amsterdam.nl (Dutch)' },
 ];
 

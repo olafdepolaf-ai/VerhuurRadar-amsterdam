@@ -1,106 +1,96 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
 
-  <title>VerhuurBuur – Vakantieverhuurvergunningen in Amsterdam</title>
-  <meta name="description" content="Bekijk wie in jouw buurt een vergunning heeft voor tijdelijke vakantieverhuur in Amsterdam. Zoek op adres en zie vergunningen per jaar." />
-  <link rel="canonical" href="https://verhuurradar.vercel.app/" />
+  <title>VerhuurBuur – Holiday rental permits in Amsterdam</title>
+  <meta name="description" content="Explore public holiday rental permit records near an address in Amsterdam." />
+  <link rel="canonical" href="https://verhuur-radar-amsterdam.vercel.app/" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://verhuurradar.vercel.app/" />
-  <meta property="og:title" content="VerhuurBuur – Vakantieverhuurvergunningen in Amsterdam" />
-  <meta property="og:description" content="Bekijk wie in jouw buurt een vergunning heeft voor tijdelijke vakantieverhuur in Amsterdam. Zoek op adres en zie vergunningen per jaar." />
-  <meta property="og:locale" content="nl_NL" />
+  <meta property="og:url" content="https://verhuur-radar-amsterdam.vercel.app/" />
+  <meta property="og:title" content="VerhuurBuur – Holiday rental permits in Amsterdam" />
+  <meta property="og:description" content="Explore public holiday rental permit records near an address in Amsterdam." />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="nl_NL" />
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="VerhuurBuur – Vakantieverhuurvergunningen in Amsterdam" />
-  <meta name="twitter:description" content="Bekijk wie in jouw buurt een vergunning heeft voor tijdelijke vakantieverhuur in Amsterdam." />
+  <meta name="twitter:title" content="VerhuurBuur – Holiday rental permits in Amsterdam" />
+  <meta name="twitter:description" content="Explore public holiday rental permit records near an address in Amsterdam." />
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Wat is tijdelijke vakantieverhuur?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Bij vakantieverhuur verhuurt de bewoner de hele woning. De bewoner is zelf niet thuis. Dit is anders dan een Bed & Breakfast, waarbij de bewoner wel thuis is."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Waar komt de vergunningsdata vandaan?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "VerhuurBuur toont openbare gegevens van de Gemeente Amsterdam, gepubliceerd op Overheid.nl. Het gaat alleen om verleende vergunningen voor vakantieverhuur."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Wat zijn de belangrijkste voorwaarden voor vakantieverhuur in Amsterdam?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "De woning moet uw hoofdverblijf zijn. U mag aan maximaal 4 personen tegelijk verhuren voor maximaal 30 nachten per kalenderjaar. Sociale huurwoningen mogen niet verhuurd worden. Daarnaast zijn een registratienummer, een vergunning en het vooraf melden van elke verhuurperiode verplicht. Naast de regels van de gemeente gelden ook de regels van uw Vereniging van Eigenaren (VvE). Als de VvE verhuur verbiedt, mag het niet."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Hoe meld ik overlast van vakantieverhuur in Amsterdam?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Ervaart u overlast van vakantieverhuur in uw buurt? Meld dit bij de gemeente Amsterdam via amsterdam.nl/wonen-bouwen-verbouwen/illegale-vakantie-verhuur-woonfraude-of/"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Wat kost een vergunning voor vakantieverhuur in Amsterdam?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Een vergunning kost eenmalig € 76,- (in 2026). De vergunning is geldig voor het lopende jaar tot 1 april van het volgende jaar."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Hoe hoog zijn de boetes voor illegale vakantieverhuur?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Voor verhuur zonder vergunning of het niet vooraf melden, kan een boete volgen. Voor particulieren is dit € 1.500,-."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Gelden er nieuwe regels voor Centrum en De Pijp in 2026?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Vanaf 1 april 2026 geldt er een limiet van maximaal 15 nachten per jaar voor de Haarlemmerbuurt, Jordaan, Grachtengordel-West/Zuid, De Weteringschans, Burgwallen-Nieuwe Zijde, Nieuwmarkt/Lastage en Oude Pijp."
-        }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is short-term holiday rental?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The resident rents out the entire home while away. This differs from a bed and breakfast, where the resident remains at home."
       }
-    ]
-  }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does the data come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "VerhuurBuur shows public permit records from the City of Amsterdam, published on Overheid.nl. A permit record does not prove that a home was rented out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the main requirements?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The home must be your main residence. Normally, you may rent it for no more than 30 nights per calendar year to at most four guests. In parts of the city centre and De Pijp, the limit is 15 nights. A registration number, a permit and advance notice of each rental period are required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I report nuisance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can report nuisance caused by holiday rentals to the City of Amsterdam."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a permit cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In 2026, a holiday rental permit costs €76. It is valid until 1 April of the following calendar year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the fines?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Individuals may be fined €1,500 for renting without a permit or failing to report a holiday rental in advance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does the 15-night limit apply?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From 1 April 2026, the maximum is 15 nights per year in selected parts of the city centre and De Pijp."
+      }
+    }
+  ]
+}
   </script>
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <link rel="icon" type="image/png" href="/favicon.png" />
 
-  <script>
-    console.log("VRadar: HTML index is geladen. Wachten op React mount...");
-    window.addEventListener('error', function (e) {
-      console.error("VRadar: Globale fout gevangen:", e.message);
-      var errDiv = document.createElement('div');
-      errDiv.style.cssText = 'color:red; padding:20px; background:#fff; position:fixed; top:0; z-index:9999';
-      var isEnglish = new URLSearchParams(location.search).get('lang') === 'en' ||
-        (new URLSearchParams(location.search).get('lang') !== 'nl' && !navigator.language.toLowerCase().startsWith('nl'));
-      errDiv.textContent = (isEnglish ? 'Could not load: ' : 'Fout bij laden: ') + e.message;
-      document.body.appendChild(errDiv);
-    });
-  </script>
+
   <script type="module" src="/index.tsx"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
