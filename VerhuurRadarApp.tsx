@@ -256,7 +256,7 @@ function VerhuurRadarApp() {
         />
       ) : (
         <div className="flex flex-col h-full">
-          <header className="flex-none bg-white/85 backdrop-blur-sm border-b border-slate-200 h-16 px-4 flex items-center justify-between z-[2000]">
+          <header className="flex-none bg-white/85 backdrop-blur-sm border-b border-slate-200 h-16 px-4 flex items-center justify-between z-[3000]">
             <div onClick={handleReset} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleReset(); } }} role="button" tabIndex={0} aria-label={t('Terug naar startpagina', 'Back to homepage')} className="cursor-pointer flex items-center gap-3">
               <VerhuurRadarIcon className="w-8 h-8" />
               <span className="font-bold text-xl">
@@ -273,14 +273,17 @@ function VerhuurRadarApp() {
                 onUseLocation={handleUseLocation}
               />
             </div>
-            {ALERTS_ENABLED && (
-              <HeaderProfile
-                onLogin={() => setModal({ alertOpen: true })}
-                onLogout={handleLogout}
-                onShowAlerts={() => setModal({ showAlertsOpen: true })}
-                onShowProfile={() => setModal({ profileOpen: true })}
-              />
-            )}
+            <div className="flex items-center gap-2">
+              <LanguageSwitch />
+              {ALERTS_ENABLED && (
+                <HeaderProfile
+                  onLogin={() => setModal({ alertOpen: true })}
+                  onLogout={handleLogout}
+                  onShowAlerts={() => setModal({ showAlertsOpen: true })}
+                  onShowProfile={() => setModal({ profileOpen: true })}
+                />
+              )}
+            </div>
           </header>
 
           <div className="flex-1 flex flex-col md:flex-row overflow-hidden">
@@ -350,9 +353,6 @@ function VerhuurRadarApp() {
               />
             </div>
           </div>
-          <footer className="flex-none border-t border-slate-200 bg-white/85 py-2 flex justify-center">
-            <LanguageSwitch />
-          </footer>
         </div>
       )}
 
