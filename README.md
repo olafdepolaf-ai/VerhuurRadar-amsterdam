@@ -6,6 +6,10 @@
 
 VerhuurBuur means roughly “Rental Neighbour”: *verhuur* is Dutch for rental and *buur* means neighbour. It is an experiment in making public data useful for residents. Short-term rentals through platforms such as Airbnb raise concerns about nuisance and the possible effect on neighbourhood liveability. The app lets you explore where Amsterdam has granted holiday rental permits near an address or your location. A permit does **not** show whether a home was actually rented out or whether nuisance occurred.
 
+### Why I built it
+
+I kept hearing about holiday rentals in my neighbourhood and wondered where the permits actually were. The notices are public, and you can get email updates, but I missed a clear view of my area. I made a simple map for desktop and mobile to see what I could do with that open data. I might add alerts for new permits nearby later.
+
 **[Open the app in English](https://verhuur-radar-amsterdam.vercel.app/?lang=en)** · [Open in Dutch](https://verhuur-radar-amsterdam.vercel.app/?lang=nl)
 
 ### What it does
@@ -46,6 +50,10 @@ MIT licensed; see [LICENSE](./LICENSE). Built by [Olaf Lemmers](https://www.link
 **[Open de app in het Nederlands](https://verhuur-radar-amsterdam.vercel.app/?lang=nl)** · [Bekijk de Engelse versie](https://verhuur-radar-amsterdam.vercel.app/?lang=en)
 
 VerhuurBuur is een experiment om openbare overheidsdata bruikbaar te maken voor bewoners. Tijdelijke verhuur via platforms zoals Airbnb roept vragen op over overlast en de mogelijke invloed op de leefbaarheid van buurten. Zoek op adres of locatie en bekijk waar Amsterdam vakantieverhuurvergunningen heeft verleend. Een vergunning bewijst **niet** dat een woning daadwerkelijk is verhuurd of dat er overlast was.
+
+### Waarom ik dit maakte
+
+Ik hoorde in mijn buurt steeds vaker over vakantieverhuur en vroeg me af waar de vergunningen eigenlijk zitten. De berichten zijn openbaar en je kunt e-mailupdates krijgen, maar ik miste een overzicht van mijn buurt. Daarom maakte ik een simpele kaart voor desktop en mobiel om met die open data te experimenteren. Misschien voeg ik later meldingen voor nieuwe vergunningen in de buurt toe.
 
 ### Wat het doet
 
