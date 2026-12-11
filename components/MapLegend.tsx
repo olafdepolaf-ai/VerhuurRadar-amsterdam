@@ -15,7 +15,7 @@ const MapLegend: React.FC = () => {
     if (!isOpen) {
         return (
             <div className="absolute bottom-6 left-4 z-[999]">
-                <button onClick={() => setIsOpen(true)} className={`${cardClass} p-2 hover:bg-slate-50 flex items-center justify-center`}>
+                <button onClick={() => setIsOpen(true)} aria-label={t('Legenda openen', 'Open map legend')} className={`${cardClass} p-2 hover:bg-slate-50 flex items-center justify-center`}>
                     <LayersIcon />
                 </button>
             </div>
@@ -37,11 +37,11 @@ const MapLegend: React.FC = () => {
                 <div className="px-4 pb-4 pt-1 flex flex-col gap-2 text-xs border-t">
                     <div className="flex items-center gap-2">
                         <span className="w-3 h-3 rounded-full bg-[#d75c2e] border border-white flex-shrink-0"></span>
-                        <span>{t('Actief', 'Active')}</span>
+                        <span>{t(`Uit ${new Date().getFullYear()}`, `From ${new Date().getFullYear()}`)}</span>
                     </div>
                     <div className="flex items-center gap-2">
                         <span className="w-3 h-3 rounded-full bg-slate-400 border border-white flex-shrink-0"></span>
-                        <span>{t('Inactief', 'Inactive')} - 2021–{new Date().getFullYear() - 1}</span>
+                        <span>{t('Eerdere jaren', 'Earlier years')}</span>
                     </div>
                 </div>
             </div>

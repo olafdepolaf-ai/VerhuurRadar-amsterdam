@@ -17,10 +17,9 @@ export interface AddressResult {
     centroide_ll?: string; // e.g., "POINT(4.9 52.3)"
 }
 
-export enum PermitStatus {
-    ACTIVE = 'ACTIVE', // 2025 permit exists
-    INACTIVE = 'INACTIVE', // 2021-2024 exists, but no 2025
-    UNKNOWN = 'UNKNOWN'
+export enum PermitPeriod {
+    CURRENT_YEAR = 'CURRENT_YEAR',
+    EARLIER = 'EARLIER'
 }
 
 export interface PermitRecord {
@@ -36,13 +35,13 @@ export interface PermitRecord {
 export interface GroupedLocation {
     address: string;
     wgs84: LatLngCoordinate;
-    status: PermitStatus;
+    period: PermitPeriod;
     permits: PermitRecord[];
 }
 
 export interface MapFilters {
-    showActive: boolean;
-    showInactive: boolean;
+    showCurrentYear: boolean;
+    showEarlierYears: boolean;
     showYears: number[];
 }
 

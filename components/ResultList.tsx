@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { GroupedLocation, MapFilters, PermitRecord } from '../types';
-import { PERMIT_YEARS, ACTIVE_YEAR, MIN_SEARCH_RADIUS_M, MAX_SEARCH_RADIUS_M } from '../constants';
+import { PERMIT_YEARS, CURRENT_YEAR, MIN_SEARCH_RADIUS_M, MAX_SEARCH_RADIUS_M } from '../constants';
 import { BellActiveIcon, BellInactiveIcon, ChevronDownIcon, FunnelIcon } from './Icons';
 import { t } from '../language';
 
@@ -84,7 +84,7 @@ const ResultList: React.FC<ResultListProps> = ({
         return a.address.localeCompare(b.address);
     });
 
-    const isFiltered = filters && (!filters.showActive || !filters.showInactive || filters.showYears.length < PERMIT_YEARS.length);
+    const isFiltered = filters && (!filters.showCurrentYear || !filters.showEarlierYears || filters.showYears.length < PERMIT_YEARS.length);
 
     return (
         <div className="h-full bg-white/80 backdrop-blur-sm flex flex-col">
@@ -114,25 +114,25 @@ const ResultList: React.FC<ResultListProps> = ({
                                         <label className="flex items-center gap-2.5 py-1.5 cursor-pointer group">
                                             <input
                                                 type="checkbox"
-                                                checked={filters.showActive}
-                                                onChange={e => onFiltersChange({ ...filters, showActive: e.target.checked })}
+                                                checked={filters.showCurrentYear}
+                                                onChange={e => onFiltersChange({ ...filters, showCurrentYear: e.target.checked })}
                                                 className="w-4 h-4 accent-red-600 cursor-pointer"
                                             />
                                             <span className="flex items-center gap-2 text-sm">
                                                 <span className="w-2.5 h-2.5 rounded-full bg-[#d75c2e] flex-shrink-0" />
-                                                {t('Actief', 'Active')}
+                                                {t(`Uit ${CURRENT_YEAR}`, `From ${CURRENT_YEAR}`)}
                                             </span>
                                         </label>
                                         <label className="flex items-center gap-2.5 py-1.5 cursor-pointer group">
                                             <input
                                                 type="checkbox"
-                                                checked={filters.showInactive}
-                                                onChange={e => onFiltersChange({ ...filters, showInactive: e.target.checked })}
+                                                checked={filters.showEarlierYears}
+                                                onChange={e => onFiltersChange({ ...filters, showEarlierYears: e.target.checked })}
                                                 className="w-4 h-4 accent-red-600 cursor-pointer"
                                             />
                                             <span className="flex items-center gap-2 text-sm">
                                                 <span className="w-2.5 h-2.5 rounded-full bg-slate-400 flex-shrink-0" />
-                                                {t('Inactief', 'Inactive')}
+                                                {t('Eerdere jaren', 'Earlier years')}
                                             </span>
                                         </label>
                                     </div>
@@ -201,7 +201,7 @@ const ResultList: React.FC<ResultListProps> = ({
                         </button>
                     )}
                     {onToggleMobileCollapse && (
-                        <button className="md:hidden p-2">
+                        <button type="button" aria-label={t('Resultatenlijst tonen of verbergen', 'Show or hide results list')} className="md:hidden p-2">
                             <ChevronDownIcon className={`w-5 h-5 transition-transform ${isMobileCollapsed ? 'rotate-180' : ''}`} />
                         </button>
                     )}
@@ -230,6 +230,9 @@ const ResultList: React.FC<ResultListProps> = ({
                             key={loc.address}
                             id={`loc-${loc.address}`}
                             onClick={() => onSelect(loc.address)}
+                            onKeyDown={e => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onSelect(loc.address); } }}
+                            role="button"
+                            tabIndex={0}
                             className={`px-6 py-4 cursor-pointer border-l-4 ${rowClasses}`}
                         >
                             <h3 className="font-medium break-words">{loc.address}</h3>
@@ -243,7 +246,7 @@ const ResultList: React.FC<ResultListProps> = ({
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             onClick={e => e.stopPropagation()}
-                                            className={`text-[10px] w-9 py-0.5 text-center rounded font-bold border hover:ring-1 ${year === ACTIVE_YEAR ? 'bg-emerald-100 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-500 border-slate-200'}`}
+                                            className={`text-[10px] w-9 py-0.5 text-center rounded font-bold border hover:ring-1 ${year === CURRENT_YEAR ? 'bg-emerald-100 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-500 border-slate-200'}`}
                                         >
                                             {year}
                                         </a>

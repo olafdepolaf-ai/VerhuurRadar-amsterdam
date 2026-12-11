@@ -4,10 +4,10 @@ import { fetchPermitCountForMonth } from '../services/apiService';
 import { locale, t, formatTrendMonth } from '../language';
 
 interface TrendChartProps {
-  totalActiveCount?: number | null;
+  currentYearRecordCount?: number | null;
 }
 
-const TrendChart: React.FC<TrendChartProps> = ({ totalActiveCount }) => {
+const TrendChart: React.FC<TrendChartProps> = ({ currentYearRecordCount }) => {
   const [data, setData] = useState<TrendDataPoint[]>(trendData);
   const [hoveredData, setHoveredData] = useState<TrendDataPoint | null>(null);
 
@@ -54,10 +54,10 @@ const TrendChart: React.FC<TrendChartProps> = ({ totalActiveCount }) => {
               <span className="text-2xl font-bold text-red-600 leading-none">{hoveredData.c.toLocaleString(locale)}</span>
               <span className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mt-1">{formatTrendMonth(hoveredData.m)}</span>
             </>
-          ) : totalActiveCount ? (
+          ) : currentYearRecordCount ? (
             <>
-              <span className="text-2xl font-bold text-red-600 leading-none">{totalActiveCount.toLocaleString(locale)}</span>
-              <span className="block text-xs font-semibold text-slate-500 mt-1">{t('actief vandaag', 'active today')}</span>
+              <span className="text-2xl font-bold text-red-600 leading-none">{currentYearRecordCount.toLocaleString(locale)}</span>
+              <span className="block text-xs font-semibold text-slate-500 mt-1">{t(`${new Date().getFullYear()} registraties`, `${new Date().getFullYear()} records`)}</span>
             </>
           ) : null}
         </div>

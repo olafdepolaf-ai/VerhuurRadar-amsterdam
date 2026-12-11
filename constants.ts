@@ -1,6 +1,6 @@
 const _year = new Date().getFullYear();
 
-export const ACTIVE_YEAR = _year;
+export const CURRENT_YEAR = _year;
 export const PERMIT_YEARS = Array.from({ length: 6 }, (_, i) => _year - i);
 export const SEARCH_RADIUS_M = 200;
 export const MIN_SEARCH_RADIUS_M = 50;

@@ -132,13 +132,12 @@ export const fetchRecentPermits = async (): Promise<PermitRecord[]> => {
     } catch (error) { return []; }
 };
 
-export const fetchActivePermitCount = async (): Promise<number | null> => {
-    const cacheKey = `active_count_v2`;
+export const fetchCurrentYearPermitCount = async (): Promise<number | null> => {
+    const cacheKey = `current_year_count_v1`;
     const cached = getFromCache<number>(cacheKey, 24 * 3600);
     if (cached !== null) return cached;
-    const today = new Date();
-    const startYear = today.getMonth() <= 2 ? today.getFullYear() - 1 : today.getFullYear();
-    const cqlQuery = `c.product-area="officielepublicaties" AND dt.creator=="Amsterdam" AND dt.modified>=${startYear}-01-01 AND dt.title="Besluit vakantieverhuur vergunning Verleend"`.replace(/\s+/g, ' ').trim();
+    const startYear = new Date().getFullYear();
+    const cqlQuery = `c.product-area="officielepublicaties" AND dt.creator=="Amsterdam" AND dt.modified>=${startYear}-01-01 AND dt.modified<${startYear + 1}-01-01 AND dt.title="Besluit vakantieverhuur vergunning Verleend"`.replace(/\s+/g, ' ').trim();
     const params = new URLSearchParams({ operation: 'searchRetrieve', version: '1.2', query: cqlQuery, maximumRecords: '0' });
     const targetUrl = `${OVERHEID_SRU_URL}?${params.toString()}`;
     try {

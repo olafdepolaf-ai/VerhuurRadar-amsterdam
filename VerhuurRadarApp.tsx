@@ -10,14 +10,14 @@ import HeaderProfile from './components/HeaderProfile';
 import ProfileModal from './components/ProfileModal';
 import LandingPage from './components/LandingPage';
 import { VerhuurRadarIcon } from './components/Icons';
-import { AddressResult, GroupedLocation, MapFilters, PermitRecord, PermitStatus, LatLngCoordinate, SavedAlert, RDCoordinate } from './types';
-import { fetchPermitsForYear, fetchRecentPermits, fetchActivePermitCount, searchAddress, lookupAddress } from './services/apiService';
+import { AddressResult, GroupedLocation, MapFilters, PermitRecord, PermitPeriod, LatLngCoordinate, SavedAlert, RDCoordinate } from './types';
+import { fetchPermitsForYear, fetchRecentPermits, fetchCurrentYearPermitCount, searchAddress, lookupAddress } from './services/apiService';
 import { parsePointString, wgs84ToRd } from './services/geoService';
 import { useAuth } from './contexts/AuthContext';
 import { loginWithGoogle, logout, deleteCurrentUserAccount } from './services/authService';
 import { fetchAlerts, addAlert, removeAlert, toggleAlertEmail } from './services/alertService';
 import { ALERTS_ENABLED } from './features';
-import { PERMIT_YEARS, SEARCH_RADIUS_M, ACTIVE_YEAR, MAP_MOVE_THRESHOLD_DEG, MIN_SEARCH_RADIUS_M, MAX_SEARCH_RADIUS_M } from './constants';
+import { PERMIT_YEARS, SEARCH_RADIUS_M, CURRENT_YEAR, MAP_MOVE_THRESHOLD_DEG, MIN_SEARCH_RADIUS_M, MAX_SEARCH_RADIUS_M } from './constants';
 import { t } from './language';
 import LanguageSwitch from './components/LanguageSwitch';
 
@@ -40,9 +40,9 @@ function VerhuurRadarApp() {
   const [showSearchHere, setShowSearchHere] = useState(false);
   const [lastSearchedCenter, setLastSearchedCenter] = useState<LatLngCoordinate | null>(null);
   const [recentPermits, setRecentPermits] = useState<PermitRecord[]>([]);
-  const [totalActiveCount, setTotalActiveCount] = useState<number | null>(null);
+  const [currentYearRecordCount, setCurrentYearRecordCount] = useState<number | null>(null);
   const [isMobileListCollapsed, setIsMobileListCollapsed] = useState(false);
-  const [filters, setFilters] = useState<MapFilters>({ showActive: true, showInactive: true, showYears: [...PERMIT_YEARS] });
+  const [filters, setFilters] = useState<MapFilters>({ showCurrentYear: true, showEarlierYears: true, showYears: [...PERMIT_YEARS] });
   const [searchRadius, setSearchRadius] = useState(SEARCH_RADIUS_M);
   const lastSearchRef = useRef<{ rd: RDCoordinate; wgs: LatLngCoordinate | null; label: string } | null>(null);
   const [modals, setModals] = useState({ alertOpen: false, showAlertsOpen: false, profileOpen: false, loginError: null as { type: string; message: string } | null });
@@ -62,15 +62,15 @@ function VerhuurRadarApp() {
 
   useEffect(() => {
     fetchRecentPermits().then(setRecentPermits);
-    fetchActivePermitCount().then(setTotalActiveCount);
+    fetchCurrentYearPermitCount().then(setCurrentYearRecordCount);
   }, []);
 
   const groupedLocations: GroupedLocation[] = useMemo(() => {
     const byAddress = foundPermits.reduce((acc, p) => {
       if (!p.wgs84) return acc;
-      if (!acc[p.address]) acc[p.address] = { address: p.address, wgs84: p.wgs84, status: PermitStatus.INACTIVE, permits: [] };
+      if (!acc[p.address]) acc[p.address] = { address: p.address, wgs84: p.wgs84, period: PermitPeriod.EARLIER, permits: [] };
       acc[p.address].permits.push(p);
-      if (p.date.startsWith(String(ACTIVE_YEAR))) acc[p.address].status = PermitStatus.ACTIVE;
+      if (p.date.startsWith(String(CURRENT_YEAR))) acc[p.address].period = PermitPeriod.CURRENT_YEAR;
       return acc;
     }, {} as { [key: string]: GroupedLocation });
     return (Object.values(byAddress) as GroupedLocation[])
@@ -79,10 +79,19 @@ function VerhuurRadarApp() {
   }, [foundPermits]);
 
   const filteredLocations = useMemo(() =>
-    groupedLocations.filter(loc => {
-      const statusOk = loc.status === PermitStatus.ACTIVE ? filters.showActive : filters.showInactive;
-      const yearOk = loc.permits.some(p => filters.showYears.includes(parseInt(p.date.substring(0, 4))));
-      return statusOk && yearOk;
+    groupedLocations.flatMap(loc => {
+      const visiblePermits = loc.permits.filter(p => {
+        const year = Number(p.date.slice(0, 4));
+        return filters.showYears.includes(year) &&
+          (year === CURRENT_YEAR ? filters.showCurrentYear : filters.showEarlierYears);
+      });
+      if (!visiblePermits.length) return [];
+      return [{
+        ...loc,
+        permits: visiblePermits,
+        period: visiblePermits.some(p => p.date.startsWith(String(CURRENT_YEAR)))
+          ? PermitPeriod.CURRENT_YEAR : PermitPeriod.EARLIER
+      }];
     }),
     [groupedLocations, filters]
   );
@@ -240,7 +249,7 @@ function VerhuurRadarApp() {
       {!hasSearched ? (
         <LandingPage
           recentPermits={recentPermits}
-          totalActiveCount={totalActiveCount}
+          currentYearRecordCount={currentYearRecordCount}
           onAddressSelect={handleAddressSelect}
           onUseLocation={handleUseLocation}
           onRecentPermitClick={handleRecentPermitClick}
@@ -248,7 +257,7 @@ function VerhuurRadarApp() {
       ) : (
         <div className="flex flex-col h-full">
           <header className="flex-none bg-white/85 backdrop-blur-sm border-b border-slate-200 h-16 px-4 flex items-center justify-between z-[2000]">
-            <div onClick={handleReset} className="cursor-pointer flex items-center gap-3">
+            <div onClick={handleReset} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleReset(); } }} role="button" tabIndex={0} aria-label={t('Terug naar startpagina', 'Back to homepage')} className="cursor-pointer flex items-center gap-3">
               <VerhuurRadarIcon className="w-8 h-8" />
               <span className="font-bold text-xl">
                 <span className="text-slate-900">Verhuur</span>
@@ -264,7 +273,6 @@ function VerhuurRadarApp() {
                 onUseLocation={handleUseLocation}
               />
             </div>
-            <LanguageSwitch />
             {ALERTS_ENABLED && (
               <HeaderProfile
                 onLogin={() => setModal({ alertOpen: true })}
@@ -342,6 +350,9 @@ function VerhuurRadarApp() {
               />
             </div>
           </div>
+          <footer className="flex-none border-t border-slate-200 bg-white/85 py-2 flex justify-center">
+            <LanguageSwitch />
+          </footer>
         </div>
       )}
 

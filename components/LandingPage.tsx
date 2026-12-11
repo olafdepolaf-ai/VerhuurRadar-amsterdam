@@ -11,7 +11,7 @@ const OVERHEID_SEARCH_URL = "https://zoek.officielebekendmakingen.nl/resultaten?
 
 interface LandingPageProps {
     recentPermits: PermitRecord[];
-    totalActiveCount: number | null;
+    currentYearRecordCount: number | null;
     onAddressSelect: (addr: AddressResult) => void;
     onUseLocation: () => void;
     onRecentPermitClick: (address: string) => void;
@@ -19,7 +19,7 @@ interface LandingPageProps {
 
 const LandingPage: React.FC<LandingPageProps> = ({
     recentPermits,
-    totalActiveCount,
+    currentYearRecordCount,
     onAddressSelect,
     onUseLocation,
     onRecentPermitClick,
@@ -39,7 +39,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
                         </h1>
                     </div>
                     <h2 className="text-lg text-slate-600 mb-8 font-normal">
-                        {t('Wie in jouw buurt in Amsterdam tijdelijk aan toeristen mag verhuren', 'Explore holiday rental permits near you in Amsterdam')}
+                        {t('Ontdek vergunningen voor vakantieverhuur bij jou in de buurt in Amsterdam', 'Explore holiday rental permits near you in Amsterdam')}
                     </h2>
                     <AddressSearch
                         onAddressSelect={onAddressSelect}
@@ -74,7 +74,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
                             </div>
                         ))}
                     </div>
-                    <TrendChart totalActiveCount={totalActiveCount} />
+                    <TrendChart currentYearRecordCount={currentYearRecordCount} />
                     <FAQSection />
                 </div>
                 <footer className="w-full mt-16 pb-10 pt-8 border-t border-slate-200">

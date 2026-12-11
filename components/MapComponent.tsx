@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import * as L from 'leaflet';
-import { GroupedLocation, PermitStatus, LatLngCoordinate } from '../types';
+import { GroupedLocation, PermitPeriod, LatLngCoordinate } from '../types';
 import { language, t } from '../language';
 
 interface MapProps {
@@ -128,13 +128,19 @@ const MapComponent: React.FC<MapProps> = ({ center, radiusM, locations, onMarker
         locations.forEach(loc => {
             const marker = L.circleMarker(loc.wgs84, {
                 radius: 5,
-                fillColor: loc.status === PermitStatus.ACTIVE ? '#d75c2e' : '#94a3b8',
+                fillColor: loc.period === PermitPeriod.CURRENT_YEAR ? '#d75c2e' : '#94a3b8',
                 fillOpacity: 1,
                 color: '#ffffff', // White border
                 weight: 1,
             }).addTo(map);
 
-            marker.bindPopup(`<b>${loc.address}</b><br>${loc.status === PermitStatus.ACTIVE ? t('Actief', 'Active') : t('Inactief', 'Inactive')}`);
+            const popup = document.createElement('div');
+            const address = document.createElement('strong');
+            address.textContent = loc.address;
+            const years = document.createElement('span');
+            years.textContent = `${t('Registraties', 'Records')}: ${[...new Set(loc.permits.map(p => p.date.slice(0, 4)))].sort().reverse().join(', ')}`;
+            popup.append(address, document.createElement('br'), years);
+            marker.bindPopup(popup);
 
             marker.on('click', () => onMarkerClick(loc.address));
 
