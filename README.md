@@ -19,7 +19,7 @@ I kept hearing about holiday rentals in my neighbourhood and wondered where the 
 - Open the official Dutch publication for each permit.
 - Move the map and search the new area.
 - See monthly permit counts and background information about the data.
-- Explore yearly permit-publication counts by Amsterdam neighbourhood and smaller area, with year-on-year changes and a per-1,000-homes view.
+- Compare full calendar years or consecutive 12-month periods ending on the latest snapshot date. Search the table by part of an area name and switch between counts and figures per 1,000 homes.
 
 ### Run locally
 
@@ -64,7 +64,7 @@ Ik hoorde in mijn buurt steeds vaker over vakantieverhuur en vroeg me af waar de
 - Zie vergunningsregistraties uit het huidige en de vijf voorgaande jaren op een interactieve kaart; kleuren geven registratiejaren aan, geen bevestigde geldigheid
 - Klik door naar de officiële vergunningspagina per adres
 - Verplaats de kaart en zoek in een nieuw gebied met één klik
-- Bekijk vergunningspublicaties per wijk, buurt en jaar, met jaarverschillen en een weergave per 1.000 woningen
+- Vergelijk hele kalenderjaren of opeenvolgende periodes van 12 maanden tot en met de laatste gegevensupdate. Zoek op een deel van een buurt-, wijk-, stadsdeel- of stadsnaam en wissel tussen aantallen en cijfers per 1.000 woningen.
 
 ### Lokaal draaien
 

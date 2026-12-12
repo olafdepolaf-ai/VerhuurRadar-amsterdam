@@ -147,6 +147,7 @@ def main(output):
     wijk_by_id = {f["properties"]["identificatie"]: f["properties"] for f in wijken if current(f)}
     stadsdeel_by_id = {f["properties"]["identificatie"]: f["properties"] for f in stadsdelen if current(f)}
     counts = defaultdict(lambda: defaultdict(int))
+    days = defaultdict(list)
     coverage = {}
     for year in YEARS:
         seen = set()
@@ -167,7 +168,12 @@ def main(output):
                     outside += 1
                     continue
                 located += 1
-                counts[buurt["properties"]["identificatie"]][year] += 1
+                modified = date.fromisoformat(first_text(record, "modified")[:10])
+                if modified.year != year:
+                    raise ValueError(f"Unexpected modification date {modified} for {year}")
+                props = buurt["properties"]
+                counts[props["identificatie"]][year] += 1
+                days[props["code"]].append(int(modified.strftime("%Y%m%d")))
             print(f"{year}: {len(seen)}/{total}", file=sys.stderr, flush=True)
         if len(seen) != total:
             raise RuntimeError(f"SRU returned {len(seen)} unique records, expected {total}, for {year}")
@@ -184,6 +190,8 @@ def main(output):
                      "wijk": wijk["naam"], "wijkCode": wijk["code"],
                      "stadsdeel": stadsdeel["naam"],
                      "counts": {str(year): counts[prop["identificatie"]][year] for year in YEARS}})
+    for row in rows:
+        row["days"] = sorted(days[row["buurtCode"]])
     stock = housing_stock()
     snapshot = {"asOf": date.today().isoformat(), "years": list(YEARS),
                 "coverage": coverage, "housingStock": stock, "rows": rows}
